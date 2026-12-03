@@ -1,0 +1,3 @@
+module.exports=[9475,a=>{"use strict";var b=a.i(87924),c=a.i(72131),d=a.i(31289),e=a.i(21216),f=a.i(48282),g=a.i(69147);a.s(["default",0,function({children:a}){let{reveal:h}=(0,g.S)(),i=(0,e.f)();return(0,c.useEffect)(()=>{let a=requestAnimationFrame(()=>h());return()=>cancelAnimationFrame(a)},[h]),(0,b.jsx)(d.f.div,{initial:!i&&{opacity:0},animate:{opacity:1},transition:{duration:.45,ease:f.L.outQuint},children:a})}])}];
+
+//# sourceMappingURL=src_app_template_tsx_0hmju326_5wsj._.js.map

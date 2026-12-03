@@ -1,0 +1,11 @@
+{
+  "pages": {},
+  "app": {
+    "[project]/src/app/_not-found/page": [
+      "static/media/Archivo_Variable-s.p.1h4hl0m83hjjz.woff2",
+      "static/media/Inter_Variable-s.p.0gsaq8ukbf34m.woff2"
+    ]
+  },
+  "appUsingSizeAdjust": true,
+  "pagesUsingSizeAdjust": false
+}

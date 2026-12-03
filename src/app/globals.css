@@ -1,0 +1,505 @@
+@import "tailwindcss" source("../");
+
+/* ---------------------------------------------------------------------------
+   TERMINAL 40 — design tokens
+   Palette: obsidian, architectural white, concrete, signal vermilion, charcoal.
+   Type: Archivo (display, with width axis), Inter (text), JetBrains Mono (data).
+--------------------------------------------------------------------------- */
+
+@theme inline {
+  --font-sans: var(--font-inter), "T40 Rupee", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-archivo), var(--font-inter), "T40 Rupee", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "T40 Rupee", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* The bundled faces are Latin subsets; this single glyph (rupee sign, built by
+   scripts/make-rupee-fallback.py) completes them for menu prices. */
+@font-face {
+  font-family: "T40 Rupee";
+  src: url("../fonts/Rupee.woff2") format("woff2");
+  unicode-range: U+20B9;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@theme {
+  --color-obsidian: #111111;
+  --color-arch: #f4f3ef;
+  --color-concrete: #a3a39f;
+  --color-concrete-light: #d9d7d1;
+  --color-concrete-dark: #6e6e6a;
+  --color-vermilion: #ff4b2b;
+  /* Darker signal tone: the only vermilion that passes AA for small text on light surfaces. */
+  --color-vermilion-ink: #c9341a;
+  --color-charcoal: #292929;
+
+  --text-hero: clamp(3.4rem, 11.5vw, 14rem);
+  --text-hero--line-height: 0.84;
+  --text-hero--letter-spacing: -0.04em;
+  --text-display-xl: clamp(2.6rem, 7.6vw, 8.5rem);
+  --text-display-xl--line-height: 0.9;
+  --text-display-xl--letter-spacing: -0.03em;
+  --text-display: clamp(2.1rem, 5.2vw, 5.5rem);
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.025em;
+  --text-display-s: clamp(1.7rem, 3.6vw, 3.5rem);
+  --text-display-s--line-height: 1;
+  --text-display-s--letter-spacing: -0.02em;
+  --text-title: clamp(1.35rem, 2.2vw, 2rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.01em;
+  --text-lead: clamp(1.125rem, 1.4vw, 1.45rem);
+  --text-lead--line-height: 1.45;
+  --text-body: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1.3;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-arch: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --spacing-gutter: clamp(1.25rem, 4vw, 4rem);
+  --spacing-section: clamp(5rem, 12vw, 12rem);
+  --spacing-header: 4.5rem;
+
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+}
+
+:root {
+  /* Motion durations */
+  --d-fast: 150ms;
+  --d-base: 240ms;
+  --d-text: 700ms;
+  --d-page: 520ms;
+  --d-camera: 1000ms;
+
+  --color-success: #1f7a4d;
+  --color-danger: #c81e1e;
+
+  color-scheme: light;
+  --nav-fg: var(--color-arch);
+  --nav-bg: var(--color-obsidian);
+}
+
+@layer base {
+  * {
+    border-color: currentColor;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-behavior: auto;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--color-obsidian);
+    color: var(--color-arch);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-feature-settings: "ss01", "cv05";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-vermilion);
+    color: var(--color-obsidian);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-vermilion);
+    outline-offset: 3px;
+  }
+  a,
+  button,
+  [role="button"],
+  summary {
+    touch-action: manipulation;
+  }
+  img,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+  button {
+    cursor: pointer;
+  }
+  :disabled {
+    cursor: not-allowed;
+  }
+  /* Skip link */
+  .skip-link {
+    position: fixed;
+    inset-block-start: 0.75rem;
+    inset-inline-start: 0.75rem;
+    z-index: 1000;
+    transform: translateY(-200%);
+    background: var(--color-arch);
+    color: var(--color-obsidian);
+    padding: 0.75rem 1rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition: transform var(--d-fast) var(--ease-out-quint);
+  }
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+  /* Scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-concrete-dark) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-concrete-dark);
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Theme scope: any section can flip between the dark and the white world.
+   `data-theme="dark"`  → obsidian surface, arch text
+   `data-theme="light"` → arch surface, obsidian text
+   Children use the semantic utilities below instead of hard-coded colours.
+--------------------------------------------------------------------------- */
+@utility theme-dark {
+  --surface: var(--color-obsidian);
+  --fg: var(--color-arch);
+  --muted: var(--color-concrete);
+  --line: color-mix(in srgb, var(--color-arch) 18%, transparent);
+  --strong-line: color-mix(in srgb, var(--color-arch) 45%, transparent);
+  --tile: var(--color-charcoal);
+  --accent: var(--color-vermilion);
+  --accent-fg: var(--color-obsidian);
+  --accent-text: var(--color-vermilion);
+  background-color: var(--surface);
+  color: var(--fg);
+}
+@utility theme-light {
+  --surface: var(--color-arch);
+  --fg: var(--color-obsidian);
+  --muted: var(--color-concrete-dark);
+  --line: color-mix(in srgb, var(--color-obsidian) 16%, transparent);
+  --strong-line: color-mix(in srgb, var(--color-obsidian) 55%, transparent);
+  --tile: #e8e6e0;
+  --accent: var(--color-vermilion);
+  --accent-fg: var(--color-obsidian);
+  --accent-text: var(--color-vermilion-ink);
+  background-color: var(--surface);
+  color: var(--fg);
+}
+/* Opaque variant for text over photography. */
+@utility theme-photo {
+  --surface: var(--color-obsidian);
+  --fg: var(--color-arch);
+  --muted: var(--color-arch);
+  --line: color-mix(in srgb, var(--color-arch) 30%, transparent);
+  --strong-line: color-mix(in srgb, var(--color-arch) 60%, transparent);
+  --tile: var(--color-charcoal);
+  --accent: var(--color-vermilion);
+  --accent-fg: var(--color-obsidian);
+  --accent-text: var(--color-vermilion);
+  color: var(--fg);
+}
+
+@utility fg {
+  color: var(--fg);
+}
+@utility muted {
+  color: var(--muted);
+}
+@utility surface {
+  background-color: var(--surface);
+}
+@utility tile {
+  background-color: var(--tile);
+}
+@utility line {
+  border-color: var(--line);
+}
+@utility strong-line {
+  border-color: var(--strong-line);
+}
+@utility accent {
+  color: var(--accent-text);
+}
+@utility accent-bg {
+  background-color: var(--accent);
+}
+@utility hairline-b {
+  border-bottom: 1px solid var(--line);
+}
+@utility hairline-t {
+  border-top: 1px solid var(--line);
+}
+@utility hairline-r {
+  border-right: 1px solid var(--line);
+}
+
+/* Type utilities */
+@utility t-hero {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  line-height: var(--text-hero--line-height);
+  letter-spacing: var(--text-hero--letter-spacing);
+  font-weight: 800;
+  font-variation-settings: "wdth" 112;
+  text-transform: uppercase;
+}
+@utility t-display-xl {
+  font-family: var(--font-display);
+  font-size: var(--text-display-xl);
+  line-height: var(--text-display-xl--line-height);
+  letter-spacing: var(--text-display-xl--letter-spacing);
+  font-weight: 750;
+  font-variation-settings: "wdth" 106;
+  text-transform: uppercase;
+}
+@utility t-display {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  line-height: var(--text-display--line-height);
+  letter-spacing: var(--text-display--letter-spacing);
+  font-weight: 750;
+  font-variation-settings: "wdth" 104;
+  text-transform: uppercase;
+}
+@utility t-display-s {
+  font-family: var(--font-display);
+  font-size: var(--text-display-s);
+  line-height: var(--text-display-s--line-height);
+  letter-spacing: var(--text-display-s--letter-spacing);
+  font-weight: 700;
+  font-variation-settings: "wdth" 102;
+}
+@utility t-title {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  line-height: var(--text-title--line-height);
+  letter-spacing: var(--text-title--letter-spacing);
+  font-weight: 650;
+}
+@utility t-lead {
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+}
+@utility t-body {
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+@utility t-small {
+  font-size: var(--text-small);
+  line-height: var(--text-small--line-height);
+}
+@utility t-micro {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  line-height: var(--text-micro--line-height);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+@utility t-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+@utility t-outline {
+  -webkit-text-stroke: 1px currentColor;
+  color: transparent;
+}
+@utility t-wide {
+  font-variation-settings: "wdth" 118;
+}
+
+/* Layout helpers */
+@utility gutter {
+  padding-inline: var(--spacing-gutter);
+}
+@utility container-x {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 100rem;
+}
+@utility grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+@utility aspect-photo {
+  aspect-ratio: 4 / 5;
+}
+@utility edge {
+  margin-inline: calc(var(--spacing-gutter) * -1);
+}
+
+/* Native horizontal scrollers (gallery, filters) */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+@utility snap-row {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Text over imagery */
+@utility photo-shade {
+  background: linear-gradient(to top, rgb(17 17 17 / 0.75) 0%, rgb(17 17 17 / 0.25) 45%, rgb(17 17 17 / 0) 70%);
+}
+
+/* Wordmark */
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: "wdth" 118;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.wordmark__tile {
+  display: inline-grid;
+  place-items: center;
+  background: var(--color-vermilion);
+  color: var(--color-obsidian);
+  width: 1.5em;
+  height: 1.5em;
+  font-size: 0.78em;
+  letter-spacing: -0.04em;
+  padding-top: 0.06em;
+}
+
+/* Editorial link with sliding arrow */
+@utility link-arrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  text-decoration: none;
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -0.18em;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(1);
+    transform-origin: right;
+    transition: transform var(--d-base) var(--ease-in-out-arch);
+  }
+  &:hover::after {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--d-base) var(--ease-in-out-arch);
+  }
+  &:hover .link-arrow__icon {
+    transform: translateX(0.3em);
+  }
+  & .link-arrow__icon {
+    transition: transform var(--d-base) var(--ease-out-quint);
+  }
+}
+
+/* Underline that re-draws from the left */
+@utility link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: left 100%;
+  transition: background-size var(--d-base) var(--ease-in-out-arch);
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* Hairline grid overlay used on hero and section edges */
+@utility rule-cols {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--line) 0 1px,
+    transparent 1px calc(100% / 12)
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Lenis: native scrolling stays intact, so keyboard, find-in-page and
+   assisted technology behave exactly as without it.
+--------------------------------------------------------------------------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Floor plan: keyboard focus draws a vermilion edge around the unit */
+.map-unit:focus-visible {
+  outline: none;
+}
+.map-unit:focus-visible > rect:first-child {
+  stroke: var(--color-vermilion);
+  stroke-width: 3;
+}
